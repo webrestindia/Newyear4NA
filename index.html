@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy New Year, Aishwarya 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#1d0f33;--plum:#3b1b55;--rose:#ff6f91;--gold:#ffc857;--blush:#ffe3ea}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(var(--night),var(--plum) 50%,#5a2357);color:var(--blush);font:18px/1.7 Nunito,sans-serif;text-align:center;overflow-x:hidden;min-height:100vh}
+h1,h2,.hand{font-family:'Gochi Hand',cursive;font-weight:400;line-height:1.2}
+h1{font-size:clamp(2.8rem,11vw,5rem);color:var(--gold)}
+h2{font-size:2.4rem;color:var(--rose);margin-bottom:18px}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
+section{max-width:620px;margin:auto;padding:56px 22px}
+button{font:700 1.05rem Nunito,sans-serif;border:0;border-radius:40px;padding:14px 28px;background:var(--rose);color:var(--night);cursor:pointer;margin:8px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#gate{position:fixed;inset:0;background:var(--night);z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+#gate .env{font-size:6rem;animation:beat 1.4s infinite}
+#main{display:none}
+.frame{background:#fff;padding:14px 14px 8px;width:min(320px,90%);margin:28px auto;transform:rotate(-3deg);box-shadow:0 0 50px #ff6f9188}
+.frame div{aspect-ratio:4/5;background:var(--blush);color:var(--plum);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame p{color:var(--plum);font-size:1.6rem}
+#count{font-size:2.3rem;color:var(--gold)}
+.note{background:var(--blush);color:var(--night);border-radius:8px;padding:28px 24px;text-align:left}
+.note p{margin-bottom:14px}
+.jar button{background:none;font-size:3rem;padding:8px;transition:transform .2s}
+.jar button:hover{transform:scale(1.2) rotate(8deg)}
+#reason{min-height:70px;font-size:1.7rem;color:var(--gold)}
+ul{list-style:none}li{margin:12px 0}
+.float{position:fixed;bottom:-40px;z-index:4;pointer-events:none;animation:up 8s linear forwards}
+@keyframes up{to{transform:translateY(-115vh) rotate(30deg);opacity:0}}
+@keyframes beat{50%{transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){.env{animation:none!important}.float{display:none}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+
+<div id="gate">
+  <div class="env">💌</div>
+  <h2>Aishwarya, something is waiting for you</h2>
+  <button id="open">Open your surprise</button>
+</div>
+
+<main id="main">
+  <section>
+    <h1>Happy New Year, Aishwarya Sharma</h1>
+    <p>My best friend, my love, my everything.</p>
+    <div class="frame">
+      <div><span>Our photo goes here 📸</span>
+        <!-- YOUR PHOTO: upload a file named photo.jpg next to index.html -->
+        <img src="photo.jpg" alt="Aishwarya and Nishant" onerror="this.remove()">
+      </div>
+      <p class="hand">You and me 💞</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="countTitle">Counting down to our 2027</h2>
+    <p id="count" class="hand" aria-live="off"></p>
+  </section>
+
+  <section>
+    <h2>A letter for you</h2>
+    <div class="note">
+      <p>Dear Aishwarya,</p>
+      <p>Before the year changes, I want you to know how much you mean to me. You are the person I want to tell everything to, the good news first and the bad days too.</p>
+      <p>Thank you for your smile, your patience and for simply being you. Life feels lighter and much more fun with you in it.</p>
+      <p>In 2027, I want to make you laugh more, listen better and stand by you every single time.</p>
+      <p class="hand">Forever yours,<br>Nishant Sharma ❤️</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tap a heart, one reason at a time</h2>
+    <div class="jar"><button id="heart" aria-label="Show a reason">💖</button></div>
+    <p id="reason" class="hand" aria-live="polite">Go on, tap it</p>
+  </section>
+
+  <section>
+    <h2>My wishes for your new year</h2>
+    <ul>
+      <li>🌸 May your smile never need a reason</li>
+      <li>🌟 May every dream of yours move closer</li>
+      <li>🍫 May you get endless treats (some from me)</li>
+      <li>🤗 May you always feel loved and safe</li>
+      <li>🥂 And may we celebrate many more years together</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Will you stay with me in 2027 too?</h2>
+    <button id="yes">Yes, always 💕</button>
+    <button id="yes2">Obviously yes 😄</button>
+    <p id="answer" class="hand" style="font-size:2rem" aria-live="polite"></p>
+  </section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const c=$('sky'),x=c.getContext('2d');let bits=[];
+function size(){c.width=innerWidth;c.height=innerHeight}size();onresize=size;
+function boom(px=Math.random()*c.width,py=Math.random()*c.height*.6){
+  const col=['#ffc857','#ff6f91','#ffe3ea','#9ee7ff'][Math.random()*4|0];
+  for(let i=0;i<50;i++){const a=i/50*6.283,s=1+Math.random()*4;
+    bits.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,col})}
+}
+(function draw(){
+  x.clearRect(0,0,c.width,c.height);
+  bits=bits.filter(p=>p.l>0);
+  for(const p of bits){p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.l-=.014;
+    x.globalAlpha=Math.max(p.l,0);x.fillStyle=p.col;x.fillRect(p.x,p.y,3,3)}
+  requestAnimationFrame(draw);
+})();
+function float(){
+  const e=document.createElement('span');e.className='float';
+  e.textContent=['💖','🎈','✨','🌸'][Math.random()*4|0];
+  e.style.left=Math.random()*95+'vw';e.style.fontSize=18+Math.random()*22+'px';
+  document.body.appendChild(e);setTimeout(()=>e.remove(),8000);
+}
+function party(n=6){for(let i=0;i<n;i++)setTimeout(boom,i*300)}
+$('open').onclick=()=>{$('gate').style.display='none';$('main').style.display='block';party();setInterval(float,700)};
+const target=new Date(2027,0,1);let done=false;
+function tick(){
+  const d=target-Date.now();
+  if(d<=0){$('countTitle').textContent="It's 2027!";$('count').textContent='Happy New Year, my love 🎆';
+    if(!done&&$('main').style.display==='block'){done=true;party(20)}return}
+  const s=Math.floor(d/1000),days=Math.floor(s/86400);
+  $('count').textContent=(days?days+'d ':'')+Math.floor(s/3600)%24+'h '+Math.floor(s/60)%60+'m '+s%60+'s';
+}
+tick();setInterval(tick,1000);
+const reasons=["Your smile fixes my worst day","You understand me without many words","You're my favourite person to annoy","You make ordinary days special","Your kind heart","With you, I can be fully myself","Because you're you, and that's enough"];
+let r=0;
+$('heart').onclick=e=>{$('reason').textContent=reasons[r++%reasons.length];boom(e.clientX,e.clientY)};
+$('yes').onclick=$('yes2').onclick=()=>{$('answer').textContent="Best answer ever! I love you, Aishwarya 💍✨";party(12)};
+</script>
+</body>
+</html>
