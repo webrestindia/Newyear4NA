@@ -12,17 +12,24 @@ body{background:linear-gradient(var(--night),var(--plum) 50%,#5a2357);color:var(
 h1,h2,.hand{font-family:'Gochi Hand',cursive;font-weight:400;line-height:1.2}
 h1{font-size:clamp(2.8rem,11vw,5rem);color:var(--gold)}
 h2{font-size:2.4rem;color:var(--rose);margin-bottom:18px}
-canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:5}
 section{max-width:620px;margin:auto;padding:56px 22px}
 button{font:700 1.05rem Nunito,sans-serif;border:0;border-radius:40px;padding:14px 28px;background:var(--rose);color:var(--night);cursor:pointer;margin:8px}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 #gate{position:fixed;inset:0;background:var(--night);z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
 #gate .env{font-size:6rem;animation:beat 1.4s infinite}
 #main{display:none}
-.frame{background:#fff;padding:14px 14px 8px;width:min(320px,90%);margin:28px auto;transform:rotate(-3deg);box-shadow:0 0 50px #ff6f9188}
-.frame div{aspect-ratio:4/5;background:var(--blush);color:var(--plum);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.frame p{color:var(--plum);font-size:1.6rem}
+.meter{height:26px;border:2px solid var(--blush);border-radius:20px;overflow:hidden;margin:18px 0}
+#fill{height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--gold))}
+#hold{touch-action:none;user-select:none;-webkit-user-select:none}
+.scratch{position:relative;width:300px;max-width:100%;height:160px;margin:auto;background:var(--blush);color:var(--night);border-radius:14px;display:flex;align-items:center;justify-content:center;padding:14px;font-size:1.7rem;overflow:hidden}
+#scratch{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
+details{background:#ffffff18;border-radius:14px;margin:10px 0;padding:14px}
+summary{cursor:pointer;font-weight:700}
+input{font:1rem Nunito,sans-serif;padding:13px;border-radius:30px;border:0;width:100%;max-width:320px}
+.lantern{position:fixed;left:50%;bottom:0;z-index:6;width:130px;margin-left:-65px;padding:18px 10px;border-radius:50% 50% 22% 22%;background:var(--gold);color:var(--night);font-size:.9rem;overflow-wrap:anywhere;box-shadow:0 0 40px var(--gold);pointer-events:none;animation:up 8s ease-in forwards}
+#music{position:fixed;top:10px;right:6px;z-index:8;padding:8px 14px}
+#no{position:relative;background:var(--blush);transition:transform .2s}
 #count{font-size:2.3rem;color:var(--gold)}
 .note{background:var(--blush);color:var(--night);border-radius:8px;padding:28px 24px;text-align:left}
 .note p{margin-bottom:14px}
@@ -46,16 +53,14 @@ ul{list-style:none}li{margin:12px 0}
 </div>
 
 <main id="main">
+  <button id="music">🎵 Music</button>
   <section>
     <h1>Happy New Year, Aishwarya Sharma</h1>
     <p>My best friend, my love, my everything.</p>
-    <div class="frame">
-      <div><span>Our photo goes here 📸</span>
-        <!-- YOUR PHOTO: upload a file named photo.jpg next to index.html -->
-        <img src="WhatsApp Image 2026-12-26 at 11.03.06 PM.jpg" alt="Aishwarya and Nishant" onerror="this.remove()">
-      </div>
-      <p class="hand">You and me 💞</p>
-    </div>
+    <h2 style="margin-top:36px">How much do I love you?</h2>
+    <div class="meter"><div id="fill"></div></div>
+    <p id="level" class="hand">0%</p>
+    <button id="hold">Press and hold 💗</button>
   </section>
 
   <section>
@@ -81,6 +86,24 @@ ul{list-style:none}li{margin:12px 0}
   </section>
 
   <section>
+    <h2>Scratch to find your secret</h2>
+    <div class="scratch"><span class="hand">You are my favourite part of every year 💘</span><canvas id="scratch" width="300" height="160"></canvas></div>
+  </section>
+
+  <section>
+    <h2>Open when you need me</h2>
+    <details><summary>😢 Open when you feel sad</summary>Call me. I will listen first, then make you laugh.</details>
+    <details><summary>😠 Open when you are angry with me</summary>Sorry in advance. Your favourite treat is on me.</details>
+    <details><summary>🌙 Open when you can't sleep</summary>Think of our funniest moment, and know someone is thinking of you.</details>
+  </section>
+
+  <section>
+    <h2>Send a wish to the sky</h2>
+    <input id="wish" maxlength="50" placeholder="Type your 2027 wish" aria-label="Your wish">
+    <button id="send">Release the lantern 🏮</button>
+  </section>
+
+  <section>
     <h2>My wishes for your new year</h2>
     <ul>
       <li>🌸 May your smile never need a reason</li>
@@ -94,7 +117,7 @@ ul{list-style:none}li{margin:12px 0}
   <section>
     <h2>Will you stay with me in 2027 too?</h2>
     <button id="yes">Yes, always 💕</button>
-    <button id="yes2">Obviously yes 😄</button>
+    <button id="no">No 🙈</button>
     <p id="answer" class="hand" style="font-size:2rem" aria-live="polite"></p>
   </section>
 </main>
@@ -135,7 +158,49 @@ tick();setInterval(tick,1000);
 const reasons=["Your smile fixes my worst day","You understand me without many words","You're my favourite person to annoy","You make ordinary days special","Your kind heart","With you, I can be fully myself","Because you're you, and that's enough"];
 let r=0;
 $('heart').onclick=e=>{$('reason').textContent=reasons[r++%reasons.length];boom(e.clientX,e.clientY)};
-$('yes').onclick=$('yes2').onclick=()=>{$('answer').textContent="Best answer ever! I love you, Aishwarya 💍✨";party(12)};
+$('yes').onclick=()=>{$('answer').textContent="Best answer ever! I love you, Aishwarya 💍✨";party(12)};
+
+let love=0,timer;
+const stop=()=>clearInterval(timer);
+function press(){stop();timer=setInterval(()=>{
+  love+=2;$('fill').style.width=Math.min(love,100)+'%';
+  $('level').textContent=love<=100?love+'%':'Infinity! No meter can hold it ♾️';
+  if(love>100){stop();party(8);love=0}},60)}
+$('hold').onpointerdown=press;
+['pointerup','pointerleave','pointercancel'].forEach(n=>$('hold').addEventListener(n,stop));
+$('hold').onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)press()};
+$('hold').onkeyup=$('hold').onblur=stop;
+$('hold').oncontextmenu=e=>e.preventDefault();
+
+const s=$('scratch'),g=s.getContext('2d');
+g.fillStyle='#ffc857';g.fillRect(0,0,300,160);
+g.fillStyle='#1d0f33';g.font='bold 20px sans-serif';g.textAlign='center';g.fillText('Scratch here ✨',150,86);
+g.globalCompositeOperation='destination-out';
+function rub(e){const b=s.getBoundingClientRect();g.beginPath();
+  g.arc((e.clientX-b.left)*300/b.width,(e.clientY-b.top)*160/b.height,22,0,7);g.fill()}
+s.onpointerdown=rub;s.onpointermove=e=>{if(e.buttons)rub(e)};
+
+$('send').onclick=()=>{
+  const l=document.createElement('div');l.className='lantern';
+  l.textContent=$('wish').value.trim()||'Us, always 💞';
+  document.body.appendChild(l);$('wish').value='';setTimeout(()=>l.remove(),8000)};
+
+let tries=0;
+function dodge(){if(tries<6){tries++;
+  $('no').style.transform=`translate(${Math.random()*160-80}px,${Math.random()*120-60}px)`}}
+$('no').onpointerenter=dodge;
+$('no').onclick=()=>{if(tries<6)dodge();else $('answer').textContent="Nice try 😜 The only answer is yes!"};
+
+let audio,loop;
+$('music').onclick=()=>{
+  if(loop){clearInterval(loop);loop=null;$('music').textContent='🎵 Music';return}
+  audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume();
+  const notes=[523,659,784,659,587,698,880,698];let i=0;
+  loop=setInterval(()=>{const o=audio.createOscillator(),v=audio.createGain(),t=audio.currentTime;
+    o.frequency.value=notes[i++%8];v.gain.setValueAtTime(.08,t);v.gain.exponentialRampToValueAtTime(.001,t+.7);
+    o.connect(v).connect(audio.destination);o.start(t);o.stop(t+.7)},420);
+  $('music').textContent='🔇 Stop';
+};
 </script>
 </body>
 </html>
